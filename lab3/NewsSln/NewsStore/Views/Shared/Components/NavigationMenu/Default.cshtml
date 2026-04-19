@@ -1,0 +1,22 @@
+@model IEnumerable<string>
+
+@{
+    string currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    bool isIndexAction = string.Equals(currentAction, "Index", StringComparison.OrdinalIgnoreCase);
+    bool isCategoryEmpty = string.IsNullOrEmpty(ViewBag.SelectedCategory?.ToString());
+}
+
+<div class="d-grid gap-2">
+    <a class="btn @(isIndexAction && isCategoryEmpty ? "btn-primary" : "btn-outline-secondary")" asp-action="Index" asp-controller="Home" asp-route-category="">
+        Головна
+    </a>
+    @foreach (string category in Model ?? Enumerable.Empty<string>())
+    {
+        <a class="btn @(isIndexAction && category == ViewBag.SelectedCategory?.ToString() ? "btn-primary" : "btn-outline-secondary")"
+           asp-action="Index" asp-controller="Home"
+           asp-route-category="@category"
+           asp-route-articlePage="1">
+            @category
+        </a>
+    }
+</div>
