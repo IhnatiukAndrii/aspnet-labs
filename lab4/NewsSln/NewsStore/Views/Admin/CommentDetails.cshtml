@@ -1,0 +1,16 @@
+@model Comment
+
+<h2>Деталі коментаря</h2>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h4 class="card-title">Автор: @Model.AuthorName</h4>
+        <h6 class="card-subtitle mb-2 text-muted">ID: @Model.CommentID | Стаття: @(Model.Article?.Title ?? "Без статті")</h6>
+        <p class="card-text">@Model.Text</p>
+    </div>
+</div>
+
+<div>
+    <a asp-action="EditComment" asp-route-id="@Model.CommentID" class="btn btn-warning">Редагувати</a>
+    <a asp-action="Comments" class="btn btn-secondary">Повернутись до списку</a>
+</div>
