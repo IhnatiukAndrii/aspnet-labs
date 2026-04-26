@@ -1,0 +1,12 @@
+@model Comment
+
+<h2>Підтвердження видалення</h2>
+<div class="alert alert-danger">
+    Ви впевнені, що хочете видалити коментар від <strong>@Model.AuthorName</strong>?
+</div>
+
+<form asp-action="DeleteComment" method="post">
+    <input type="hidden" asp-for="CommentID" />
+    <button type="submit" class="btn btn-danger">Видалити</button>
+    <a asp-action="Comments" class="btn btn-secondary">Скасувати</a>
+</form>
