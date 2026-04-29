@@ -1,0 +1,17 @@
+@using NewsStore.Models.ViewModels
+@model ArticlesListViewModel
+
+@foreach (var a in Model?.Articles ?? Enumerable.Empty<Article>())
+{
+    <partial name="ArticleSummary" model="a" />
+}
+
+<div class="btn-group float-end m-1">
+    @for (int i = 1; i <= Model?.PagingInfo.TotalPages; i++)
+    {
+        <a asp-action="Index" asp-route-articlePage="@i" asp-route-category="@Model?.CurrentCategory"
+           class="btn @(i == Model?.PagingInfo.CurrentPage ? "btn-primary" : "btn-outline-dark")">
+            @i
+        </a>
+    }
+</div>

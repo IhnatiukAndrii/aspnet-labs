@@ -1,0 +1,12 @@
+@model Article
+
+<h2>Підтвердження видалення</h2>
+<div class="alert alert-danger">
+    Ви впевнені, що хочете видалити статтю <strong>@Model.Title</strong>?
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="ArticleID" />
+    <button type="submit" class="btn btn-danger">Видалити</button>
+    <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+</form>
