@@ -1,0 +1,76 @@
+@page "/articles"
+@inject NewsApiService ApiService
+@inject NavigationManager Navigation
+
+<h3>Список статей</h3>
+
+<AuthorizeView Roles="Admin">
+    <Authorized>
+        <button class="btn btn-success mb-3" @onclick='() => Navigation.NavigateTo("/article/create")'>Додати статтю</button>
+    </Authorized>
+</AuthorizeView>
+
+@if (articles == null)
+{
+    <p><em>Завантаження...</em></p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Заголовок</th>
+                <th>Категорія</th>
+                <th>Рейтинг</th>
+                <th>Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var article in articles)
+            {
+                <tr>
+                    <td>@article.ArticleID</td>
+                    <td>@article.Title</td>
+                    <td>@article.Category</td>
+                    <td>@article.Rating</td>
+                    <td>
+                        <AuthorizeView Roles="Admin">
+                            <Authorized Context="AuthContext">
+                                <button class="btn btn-warning btn-sm" @onclick='() => Navigation.NavigateTo($"/article/edit/{article.ArticleID}")'>Редагувати</button>
+                                <button class="btn btn-danger btn-sm" @onclick="() => DeleteArticle(article.ArticleID!.Value)">Видалити</button>
+                            </Authorized>
+                        </AuthorizeView>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<Article>? articles;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadArticles();
+    }
+
+    private async Task LoadArticles()
+    {
+        articles = await ApiService.GetArticlesAsync();
+    }
+
+    private async Task DeleteArticle(long id)
+    {
+        var success = await ApiService.DeleteArticleAsync(id);
+        if (success)
+        {
+            await LoadArticles();
+        }
+        else
+        {
+            Console.WriteLine("Не вдалося видалити статтю. Можливо, у вас немає прав.");
+        }
+    }
+}

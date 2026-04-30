@@ -1,0 +1,33 @@
+@model Article
+
+<h2>Деталі статті</h2>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h4 class="card-title">@Model.Title</h4>
+        <h6 class="card-subtitle mb-2 text-muted">ID: @Model.ArticleID | Категорія: @Model.Category | Рейтинг: @Model.Rating.ToString("0.0")</h6>
+        <p class="card-text">@Model.Description</p>
+    </div>
+</div>
+
+<h4>Коментарі (@Model.Comments?.Count)</h4>
+@if (Model.Comments != null && Model.Comments.Any())
+{
+    <ul class="list-group mb-3">
+        @foreach (var c in Model.Comments)
+        {
+            <li class="list-group-item">
+                <strong>@c.AuthorName:</strong> @c.Text
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <div class="alert alert-info">Коментарів ще немає.</div>
+}
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.ArticleID" class="btn btn-warning">Редагувати</a>
+    <a asp-action="Index" class="btn btn-secondary">Повернутись до списку</a>
+</div>

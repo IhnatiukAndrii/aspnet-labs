@@ -1,0 +1,19 @@
+@model IEnumerable<Article>
+
+<h2 class="m-1">Історія переглядів</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info m-1">Ви ще не переглянули жодної статті.</div>
+}
+else
+{
+    @foreach (var a in Model)
+    {
+        <partial name="ArticleSummary" model="a" />
+    }
+    
+    <div class="m-1 mt-3">
+        <a asp-action="Index" class="btn btn-primary">Повернутись на головну</a>
+    </div>
+}
