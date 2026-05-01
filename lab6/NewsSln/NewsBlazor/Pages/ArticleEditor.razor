@@ -1,0 +1,89 @@
+@page "/article/create"
+@page "/article/edit/{Id:long}"
+@inject NewsApiService ApiService
+@inject NavigationManager Navigation
+
+<h3>@(Id == null ? "Створити" : "Редагувати") Статтю</h3>
+
+@if (article == null)
+{
+    <p><em>Завантаження...</em></p>
+}
+else
+{
+    @if (showError)
+    {
+        <div class="alert alert-danger">Виникла помилка під час збереження. Можливо, немає прав?</div>
+    }
+
+    <EditForm Model="article" OnValidSubmit="SaveArticle">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="form-group mb-3">
+            <label>Заголовок:</label>
+            <InputText @bind-Value="article.Title" class="form-control" />
+            <ValidationMessage For="@(() => article.Title)" />
+        </div>
+        <div class="form-group mb-3">
+            <label>Опис:</label>
+            <InputTextArea @bind-Value="article.Description" class="form-control" />
+            <ValidationMessage For="@(() => article.Description)" />
+        </div>
+        <div class="form-group mb-3">
+            <label>Категорія:</label>
+            <InputText @bind-Value="article.Category" class="form-control" />
+            <ValidationMessage For="@(() => article.Category)" />
+        </div>
+        <div class="form-group mb-3">
+            <label>Рейтинг:</label>
+            <InputNumber @bind-Value="article.Rating" class="form-control" />
+            <ValidationMessage For="@(() => article.Rating)" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Зберегти</button>
+        <button type="button" class="btn btn-secondary" @onclick='() => Navigation.NavigateTo("/articles")'>Скасувати</button>
+    </EditForm>
+}
+
+@code {
+    [Parameter]
+    public long? Id { get; set; }
+
+    private Article? article;
+    private bool showError = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Id.HasValue)
+        {
+            article = await ApiService.GetArticleAsync(Id.Value);
+        }
+        else
+        {
+            article = new Article();
+        }
+    }
+
+    private async Task SaveArticle()
+    {
+        bool success;
+        if (Id.HasValue)
+        {
+            success = await ApiService.UpdateArticleAsync(article!);
+        }
+        else
+        {
+            success = await ApiService.CreateArticleAsync(article!);
+        }
+
+        if (success)
+        {
+            Navigation.NavigateTo("/articles");
+        }
+        else
+        {
+            showError = true;
+        }
+    }
+}
