@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta name="viewport" content="width=device-width" />
+	<title>News Portal</title>
+	<link href="~/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+	<div class="bg-dark text-white p-2">
+		<span class="navbar-brand ms-2">НОВИННИЙ ПОРТАЛ</span>
+		<a asp-controller="Home" asp-action="History" class="btn btn-sm btn-outline-light float-end me-2 mt-1">Історія переглядів</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-controller="Account" asp-action="Logout" class="btn btn-sm btn-danger float-end me-2 mt-1">Вийти</a>
+            <a asp-controller="Account" asp-action="Profile" class="btn btn-sm btn-info float-end me-2 mt-1">Особистий кабінет (@User.Identity.Name)</a>
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-controller="Admin" asp-action="Index" class="btn btn-sm btn-warning float-end me-2 mt-1">Адмін-панель</a>
+            }
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Register" class="btn btn-sm btn-success float-end me-2 mt-1">Реєстрація</a>
+            <a asp-controller="Account" asp-action="Login" class="btn btn-sm btn-primary float-end me-2 mt-1">Вхід</a>
+        }
+		<div class="clearfix"></div>
+	</div>
+	<div class="row m-1 p-1">
+		<div id="categories" class="col-3">
+			<vc:navigation-menu />
+		</div>
+		<div class="col-9">
+			@RenderBody()
+		</div>
+	</div>
+</body>
+</html>
