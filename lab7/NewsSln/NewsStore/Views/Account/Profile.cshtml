@@ -1,0 +1,26 @@
+@model ProfileModel
+
+<h2>Особистий кабінет</h2>
+
+@if (TempData["message"] != null)
+{
+    <div class="alert alert-success">@TempData["message"]</div>
+}
+
+<div class="mb-3">
+    <strong>Ваші ролі:</strong> @string.Join(", ", Model.Roles)
+</div>
+
+<form asp-action="Profile" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Name">Ім'я користувача (логін)</label>
+        <input asp-for="Name" class="form-control" readonly />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Email">Електронна пошта</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Оновити профіль</button>
+</form>

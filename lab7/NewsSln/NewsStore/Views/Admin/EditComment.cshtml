@@ -1,0 +1,43 @@
+@model Comment
+
+<h2>@(Model.CommentID == 0 ? "Додати" : "Редагувати") коментар</h2>
+
+<form asp-action="@(Model.CommentID == 0 ? "CreateComment" : "EditComment")" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input type="hidden" asp-for="CommentID" />
+    
+    <div class="mb-3">
+        <label asp-for="AuthorName" class="form-label">Автор</label>
+        <input asp-for="AuthorName" class="form-control" />
+        <span asp-validation-for="AuthorName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Text" class="form-label">Текст коментаря</label>
+        <textarea asp-for="Text" class="form-control"></textarea>
+        <span asp-validation-for="Text" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ArticleID" class="form-label">Стаття</label>
+        <select asp-for="ArticleID" class="form-select">
+            <option value="">-- Оберіть статтю --</option>
+            @if (ViewBag.Articles != null)
+            {
+                foreach (var a in ViewBag.Articles as IEnumerable<Article>)
+                {
+                    if (a.ArticleID == Model.ArticleID)
+                    {
+                        <option value="@a.ArticleID" selected="selected">@a.Title</option>
+                    }
+                    else
+                    {
+                        <option value="@a.ArticleID">@a.Title</option>
+                    }
+                }
+            }
+        </select>
+        <span asp-validation-for="ArticleID" class="text-danger"></span>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+    <a asp-action="Comments" class="btn btn-secondary">Скасувати</a>
+</form>
