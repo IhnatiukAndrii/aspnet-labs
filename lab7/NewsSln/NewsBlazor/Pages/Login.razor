@@ -1,0 +1,39 @@
+@page "/login"
+@inject NewsApiService ApiService
+@inject NavigationManager Navigation
+
+<h3>Вхід</h3>
+
+@if (showError)
+{
+    <div class="alert alert-danger">Невірний логін або пароль.</div>
+}
+
+<div class="form-group mb-3">
+    <label>Логін:</label>
+    <input @bind="username" class="form-control" />
+</div>
+<div class="form-group mb-3">
+    <label>Пароль:</label>
+    <input type="password" @bind="password" class="form-control" />
+</div>
+<button @onclick="DoLogin" class="btn btn-primary">Увійти</button>
+
+@code {
+    private string username = "";
+    private string password = "";
+    private bool showError = false;
+
+    private async Task DoLogin()
+    {
+        var success = await ApiService.LoginAsync(username, password);
+        if (success)
+        {
+            Navigation.NavigateTo("/articles");
+        }
+        else
+        {
+            showError = true;
+        }
+    }
+}
